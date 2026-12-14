@@ -2,7 +2,7 @@ import json
 from openai import OpenAI
 from typing import List
 from datetime import datetime
-
+from openai import APIStatusError
 
 class CommentClassifier:
     def __init__(
@@ -105,16 +105,23 @@ class CommentClassifier:
 
             prompt = self._build_prompt(batch)
 
-            completion = self.client.chat.completions.create(
-                model=self.model,
-#                temperature=0.0,
-                messages=[{"role": "system", "content": prompt}],
-                response_format={
-                    "type": "json_schema",
+            try:
+                completion = self.client.chat.completions.create(
+                    model=self.model,
+                    messages=[
+                        {"role": "system", "content": prompt}
+                    ],
+                    response_format={
+                        "type": "json_schema",
+                        "json_schema": self.schema
+                    }
+                )
 
-                    "json_schema": self.schema
-                }
-            )
+            except APIStatusError as e:
+                print(f"Erro HTTP: {e.status_code}")
+                print(f"Mensagem: {e.message}")
+                print(f"Request ID: {e.request_id}")
+                raise
 
             resposta = json.loads(
                 completion.choices[0].message.content
