@@ -22,9 +22,12 @@ class CommentClassifier:
         # TESTE DE CONEXÃO COM A API
     try:
         modelo = self.client.models.retrieve(self.model)
-        print(f"Modelo encontrado: {modelo.id}")
-
+        print(f"Modelo encontrado: {modelo.id}")    
     except Exception as e:
+        print("ERRO AO ACESSAR A API:")
+        print("Tipo:", type(e).__name__)
+        print("Detalhes:", str(e))
+        raise
 
     def _build_prompt(self,comments: List[str]) -> str:
         prompt = f"""
