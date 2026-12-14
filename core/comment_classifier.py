@@ -10,7 +10,7 @@ class CommentClassifier:
         api_key: str,
         schema: dict,
         contexto: str,
-        model: str = "gpt-5-mini",
+        model: str = "gpt-6-luna",
         batch_size: int = 100
     ):
         self.client = OpenAI(api_key=api_key)
@@ -106,16 +106,14 @@ class CommentClassifier:
             prompt = self._build_prompt(batch)
 
             try:
-                completion = self.client.chat.completions.create(
-                    model=self.model,
-                    messages=[
-                        {"role": "system", "content": prompt}
-                    ],
-                    response_format={
-                        "type": "json_schema",
-                        "json_schema": self.schema
-                    }
-                )
+               completion = self.client.chat.completions.create(
+                            model=self.model,
+                            messages=[{"role": "system", "content": prompt}],
+                            response_format={
+                                "type": "json_schema",
+                                "json_schema": self.schema
+                            }
+                        )
 
             except APIStatusError as e:
                 print(f"Erro HTTP: {e.status_code}")
