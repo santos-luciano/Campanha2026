@@ -19,6 +19,13 @@ class CommentClassifier:
         self.model = model
         self.batch_size = batch_size
 
+        # TESTE DE CONEXÃO COM A API
+    try:
+        modelo = self.client.models.retrieve(self.model)
+        print(f"Modelo encontrado: {modelo.id}")
+
+    except Exception as e:
+
     def _build_prompt(self,comments: List[str]) -> str:
         prompt = f"""
                 
