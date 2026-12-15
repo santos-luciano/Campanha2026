@@ -42,7 +42,7 @@ class CaptionClassifier:
         "outros": "não se enquadra claramente em nenhum tema acima",
     }
 
-    def __init__(self, api_key, model="gpt-5-mini"):
+    def __init__(self, api_key, model="gpt-6-luna"):
         self.client = OpenAI(api_key=api_key)
         self.model = model
 
